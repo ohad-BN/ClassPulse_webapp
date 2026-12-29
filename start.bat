@@ -28,9 +28,14 @@ if errorlevel 1 (
     echo [1/4] Docker daemon is running.
 )
 
-:: 2. Start web container and force a fresh Cloudflare Quick Tunnel URL
-echo [2/4] Starting web app and fresh Cloudflare tunnel...
-docker compose up -d --build
+set "BUILD_FLAG="
+if /i "%~1"=="--build" set "BUILD_FLAG=--build"
+if /i "%~1"=="-b" set "BUILD_FLAG=--build"
+
+:: 2. Start web container (reuses cached image unless --build is passed) and Cloudflare Quick Tunnel
+echo [2/4] Starting web app and Cloudflare tunnel...
+if not defined BUILD_FLAG echo       ^(Tip: pass --build after editing code or requirements.txt^)
+docker compose up -d %BUILD_FLAG%
 if errorlevel 1 (
     echo [ERROR] docker compose up failed.
     pause

@@ -1,0 +1,36 @@
+# Version control & editor state
+.git
+.github
+.pytest_cache
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Secrets & local env overrides (mounted at runtime via docker-compose.yml)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime databases, uploads, models & logs (bind-mounted via volumes, never baked into image)
+data/
+models_cache/
+tests/
+docs/
+reports/
+scripts/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+*.bat
+demo_walkthrough.mp4
+README.md
+run_all_tests.py
+nul
+tmp/

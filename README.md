@@ -1,7 +1,16 @@
 # ClassPulse
 
-Dockerized smart-classroom platform for **5s anti-proxy QR attendance**, **computer-vision headcounting**, **live polls & Q&A**, **AI lecture summaries**, and **comparative vs. final homework grading**.  
-See the [Narrated Product Walkthrough Video](demo_walkthrough.mp4) (`1080p`, Lecturer Desktop/Projector/Phone Cam & Student Mobile/Web) and [Live API Reference](docs/api_reference.md).
+Dockerized smart-classroom platform for **5s anti-proxy QR attendance**, **computer-vision headcounting**, **live polls & Q&A**, **AI lecture summaries**, and **comparative vs. final homework grading**.
+
+<p align="center">
+  <img src="docs/showcase.gif" alt="ClassPulse 10-Second Product Showcase" width="880" />
+</p>
+
+<p align="center">
+  <a href="demo_walkthrough.mp4"><strong>Watch Full Narrated Walkthrough (1080p)</strong></a> ·
+  <a href="docs/api_reference.md"><strong>API &amp; WebSocket Reference</strong></a> ·
+  <a href="docs/software_design_and_architecture.md"><strong>Architecture &amp; ERD</strong></a>
+</p>
 
 ---
 
@@ -10,7 +19,8 @@ See the [Narrated Product Walkthrough Video](demo_walkthrough.mp4) (`1080p`, Lec
 ### Option A — Docker Compose *(Recommended)*
 ```bash
 cp .env.example .env        # Configure SECRET_KEY & optional GEMINI_API_KEY
-docker compose up --build   # Or double-click start.bat on Windows
+run.bat                     # Fast start using existing image (use "run.bat --build" after code changes)
+docker compose up -d        # Cross-platform start without rebuilding (add --build on first run)
 ```
 - **Lecturer Portal:** `http://localhost:5000` (or the `https://*.trycloudflare.com` URL printed by `classpulse_tunnel`).
 
@@ -68,3 +78,10 @@ python run_all_tests.py --all --e2e # Full suite incl. @slow SCRFD/ffmpeg + Head
 | **4. EDD** | [Engineering Design](docs/engineering_design_edd.md) | Component internals, algorithms & AI pipelines |
 | **5. API** | [API & WebSocket Reference](docs/api_reference.md) | Auth headers, REST endpoints & Socket.IO events |
 | **6. STP/STD** | [Test Plan & Diagnostics](docs/software_test_plan_stp.md) | 10-suite test matrix, E2E & Fault Localization |
+
+---
+
+## 6. Authors
+
+- **Ohad Ben Nun** — [@ohad-BN](https://github.com/ohad-BN)
+- **Enav Shlomov** — [@EinavSlomov](https://github.com/EinavSlomov)
